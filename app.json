@@ -13,17 +13,52 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Precisamos de acesso à câmera para tirar fotos.",
+        "NSPhotoLibraryUsageDescription": "Precisamos de acesso à galeria para selecionar imagens.",
+        "NSContactsUsageDescription": "Precisamos de acesso aos contatos para exibir sua agenda.",
+        "NSLocationWhenInUseUsageDescription": "Precisamos de acesso à sua localização."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_CONTACTS",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permitir acesso à galeria",
+          "cameraPermission": "Permitir acesso à câmera"
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "Permitir acesso aos contatos"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Permitir acesso à localização"
+        }
+      ]
+    ]
   }
 }
